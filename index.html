@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English for Nusantara Kids · Kelas 3 & 4 SD</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka+One&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --b50:  #EFF6FF;
+    --b100: #DBEAFE;
+    --b200: #BFDBFE;
+    --b300: #93C5FD;
+    --b400: #60A5FA;
+    --b500: #3B82F6;
+    --b600: #2563EB;
+    --b700: #1D4ED8;
+    --b800: #1E40AF;
+    --b900: #1E3A8A;
+    --green: #22C55E;
+    --red:   #EF4444;
+    --amber: #F59E0B;
+    --bg:    #F0F7FF;
+    --card:  #FFFFFF;
+    --text:  #1E3A8A;
+    --muted: #64748B;
+    --shadow: 0 4px 24px rgba(37,99,235,0.10);
+    --shadow-lg: 0 8px 40px rgba(37,99,235,0.16);
+    --radius: 18px;
+    --radius-sm: 12px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* ─── HEADER ─── */
+  header {
+    background: linear-gradient(135deg, var(--b800) 0%, var(--b600) 60%, var(--b500) 100%);
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 16px rgba(30,64,175,0.25);
+  }
+  .header-inner {
+    max-width: 1100px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 13px 24px;
+  }
+  .logo { display: flex; align-items: center; gap: 11px; }
+  .logo-icon { font-size: 2rem; animation: bounce 2.4s ease-in-out infinite; }
+  @keyframes bounce { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+  .logo-text h1 { font-family: 'Fredoka One', cursive; color: #fff; font-size: 1.4rem; line-height: 1; letter-spacing: 0.3px; }
+  .logo-text p { color: var(--b200); font-size: 0.72rem; font-weight: 700; letter-spacing: 1.2px; text-transform: uppercase; margin-top: 2px; }
+  .header-score {
+    background: rgba(255,255,255,0.14); border: 1px solid rgba(255,255,255,0.22);
+    border-radius: 40px; padding: 7px 18px;
+    display: flex; align-items: center; gap: 7px; color: #fff;
+    backdrop-filter: blur(6px);
+  }
+  .header-score .star { font-size: 1.1rem; }
+  .header-score strong { font-size: 1.05rem; font-family: 'Fredoka One', cursive; }
+  .header-score span.label { font-size: 0.78rem; font-weight: 700; opacity: 0.8; }
+
+  /* ─── NAV ─── */
+  nav { background: #fff; border-bottom: 2px solid var(--b100); overflow-x: auto; scrollbar-width: none; }
+  nav::-webkit-scrollbar { display: none; }
+  .nav-inner { max-width: 1100px; margin: 0 auto; display: flex; }
+  .nav-tab {
+    padding: 13px 18px; cursor: pointer; font-weight: 800;
+    font-size: 0.86rem; white-space: nowrap; border: none;
+    background: none; color: var(--muted); transition: all 0.25s;
+    border-bottom: 3px solid transparent; margin-bottom: -2px;
+    display: flex; align-items: center; gap: 6px;
+    font-family: 'Nunito', sans-serif;
+  }
+  .nav-tab:hover { color: var(--b600); }
+  .nav-tab.active { color: var(--b600); border-bottom-color: var(--b500); }
+
+  /* ─── MAIN ─── */
+  main { max-width: 1100px; margin: 0 auto; padding: 28px 20px 70px; }
+  @keyframes fadeUp { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ─── HERO ─── */
+  .hero {
+    background: linear-gradient(135deg, #fff 0%, var(--b50) 60%, var(--b100) 100%);
+    border: 1.5px solid var(--b200);
+    border-radius: 24px; padding: 34px 40px;
+    display: flex; align-items: center; gap: 28px;
+    margin-bottom: 30px; position: relative; overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; right: -50px; bottom: -50px;
+    width: 220px; height: 220px;
+    background: radial-gradient(circle, rgba(147,197,253,0.35), transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-text h2 { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--b900); line-height: 1.2; }
+  .hero-text h2 span { color: var(--b600); }
+  .hero-text p { color: var(--muted); margin-top: 9px; font-size: 0.97rem; max-width: 460px; line-height: 1.6; }
+  .hero-mascot { font-size: 5rem; flex-shrink: 0; animation: float 3.2s ease-in-out infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-12px)} }
+  .ref-box {
+    background: var(--b50); border: 1.5px dashed var(--b300);
+    border-radius: 10px; padding: 9px 14px; margin-top: 13px;
+    font-size: 0.8rem; color: var(--b700);
+  }
+  .ref-box a { color: var(--b600); font-weight: 800; text-decoration: none; }
+  .ref-box a:hover { text-decoration: underline; }
+
+  /* ─── SECTION TITLE ─── */
+  .section-title {
+    font-family: 'Fredoka One', cursive;
+    font-size: 1.45rem; color: var(--b900);
+    margin-bottom: 18px; display: flex; align-items: center; gap: 9px;
+  }
+
+  /* ─── GRADE SELECTOR ─── */
+  .grade-selector { display: flex; gap: 12px; margin-bottom: 26px; }
+  .grade-btn {
+    flex: 1; padding: 15px 18px; border-radius: 14px; border: 2px solid var(--b200);
+    cursor: pointer; font-weight: 800; font-size: 0.97rem; transition: all 0.28s;
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    background: #fff; color: var(--b700);
+    font-family: 'Nunito', sans-serif;
+  }
+  .grade-btn:hover { border-color: var(--b400); background: var(--b50); }
+  .grade-btn.active {
+    border-color: var(--b500); background: linear-gradient(135deg, var(--b600), var(--b500));
+    color: #fff; box-shadow: 0 6px 18px rgba(37,99,235,0.30);
+  }
+
+  /* ─── TOPIC CARDS ─── */
+  .topics-grid {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(195px,1fr));
+    gap: 14px; margin-bottom: 30px;
+  }
+  .topic-card {
+    background: #fff; border-radius: var(--radius); padding: 22px 16px;
+    cursor: pointer; transition: all 0.28s; box-shadow: var(--shadow);
+    border: 2px solid var(--b100); text-align: center; position: relative; overflow: hidden;
+  }
+  .topic-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--b300); }
+  .topic-card.active { border-color: var(--b500); background: var(--b50); }
+  .topic-card .tc-icon { font-size: 2.6rem; margin-bottom: 9px; display: block; }
+  .topic-card h3 { font-weight: 900; font-size: 0.93rem; color: var(--text); }
+  .topic-card p { font-size: 0.76rem; color: var(--muted); margin-top: 3px; }
+  .topic-card .badge {
+    position: absolute; top: 9px; right: 9px;
+    background: var(--b100); color: var(--b700); font-size: 0.63rem;
+    font-weight: 900; padding: 3px 8px; border-radius: 20px;
+  }
+  .topic-card .progress-bar { margin-top: 11px; height: 5px; background: var(--b100); border-radius: 10px; overflow: hidden; }
+  .topic-card .progress-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--b400), var(--b600)); transition: width 0.6s; }
+
+  /* ─── LESSON HEADER ─── */
+  @keyframes fadeIn { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  .lesson-header {
+    background: linear-gradient(135deg, var(--b700), var(--b500));
+    border-radius: var(--radius); padding: 24px 28px; margin-bottom: 20px; color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 6px 24px rgba(37,99,235,0.22);
+  }
+  .lesson-header h2 { font-family: 'Fredoka One', cursive; font-size: 1.65rem; }
+  .lesson-header p { opacity: 0.82; margin-top: 4px; font-size: 0.93rem; }
+  .lesson-header .lh-icon { font-size: 3.2rem; }
+
+  /* ─── VOCAB CARDS ─── */
+  .vocab-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(148px,1fr)); gap: 12px; }
+  .vocab-card {
+    background: #fff; border-radius: 14px; padding: 18px 12px;
+    text-align: center; box-shadow: var(--shadow); cursor: pointer;
+    transition: all 0.25s; border: 2px solid var(--b100);
+  }
+  .vocab-card:hover { transform: scale(1.04); border-color: var(--b300); box-shadow: var(--shadow-lg); }
+  .vocab-card .vc-emoji { font-size: 2.5rem; display: block; margin-bottom: 7px; }
+  .vocab-card .vc-en { font-weight: 900; font-size: 0.97rem; color: var(--b700); }
+  .vocab-card .vc-id { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
+  .vocab-card .sound-btn {
+    margin-top: 8px; background: var(--b50); border: 1.5px solid var(--b200);
+    border-radius: 20px; padding: 4px 10px; cursor: pointer;
+    font-size: 0.73rem; color: var(--b600); font-weight: 800; transition: all 0.2s;
+  }
+  .vocab-card .sound-btn:hover { background: var(--b500); color: #fff; border-color: var(--b500); }
+
+  /* ─── DIALOGUE ─── */
+  .dialogue-box {
+    background: #fff; border-radius: var(--radius); padding: 22px;
+    box-shadow: var(--shadow); margin-bottom: 18px; border: 1.5px solid var(--b100);
+  }
+  .dialogue-box h3 { font-weight: 900; margin-bottom: 14px; color: var(--text); font-size: 1.05rem; }
+  .bubble { display: flex; gap: 11px; margin-bottom: 13px; align-items: flex-start; }
+  .bubble.right { flex-direction: row-reverse; }
+  .bubble-avatar { font-size: 1.9rem; flex-shrink: 0; }
+  .bubble-text {
+    background: var(--b50); border-radius: 14px; border-top-left-radius: 4px;
+    padding: 11px 15px; max-width: 320px; border: 1px solid var(--b100);
+  }
+  .bubble.right .bubble-text {
+    background: linear-gradient(135deg, var(--b100), var(--b50));
+    border-top-left-radius: 14px; border-top-right-radius: 4px;
+  }
+  .bubble-text strong { display: block; font-size: 0.76rem; color: var(--b600); margin-bottom: 2px; }
+  .bubble-text p { font-size: 0.93rem; color: var(--text); line-height: 1.5; }
+  .bubble-text .translation { font-size: 0.76rem; color: var(--muted); font-style: italic; margin-top: 4px; }
+
+  /* ─── GRAMMAR BOX ─── */
+  .grammar-box {
+    background: linear-gradient(135deg, var(--b50), #fff);
+    border: 2px solid var(--b200); border-radius: var(--radius);
+    padding: 20px 22px; margin-bottom: 18px;
+  }
+  .grammar-box h3 { font-weight: 900; color: var(--b800); margin-bottom: 12px; font-size: 1.05rem; }
+  .grammar-rule {
+    background: #fff; border-radius: 10px; padding: 13px 16px;
+    margin-bottom: 9px; border-left: 4px solid var(--b400);
+    box-shadow: 0 2px 8px rgba(37,99,235,0.07);
+  }
+  .grammar-rule .formula { font-family: monospace; font-size: 0.97rem; color: var(--b700); font-weight: 700; }
+  .grammar-rule .example { margin-top: 5px; font-size: 0.88rem; color: var(--muted); }
+  .grammar-rule .example em { color: var(--b600); font-style: normal; font-weight: 800; }
+
+  /* ─── SONG BOX ─── */
+  .song-box {
+    background: linear-gradient(135deg, var(--b50), var(--b100));
+    border-radius: var(--radius); padding: 20px 22px;
+    margin-bottom: 18px; border: 1.5px solid var(--b200);
+  }
+  .song-box h3 { font-weight: 900; color: var(--b800); margin-bottom: 11px; font-size: 1.05rem; }
+  .song-line { font-size: 0.97rem; color: var(--text); margin-bottom: 5px; padding-left: 10px; border-left: 3px solid var(--b400); line-height: 1.6; }
+
+  /* ─── QUIZ ─── */
+  .quiz-area {
+    background: #fff; border-radius: var(--radius);
+    box-shadow: var(--shadow); padding: 26px; margin-bottom: 26px;
+    border: 1.5px solid var(--b100); animation: fadeIn 0.35s;
+  }
+  .quiz-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .quiz-topic-label { font-weight: 900; color: var(--text); font-size: 0.88rem; }
+  .quiz-progress-bar { flex: 1; height: 8px; background: var(--b100); border-radius: 10px; margin: 0 14px; overflow: hidden; }
+  .quiz-progress-fill { height: 100%; background: linear-gradient(90deg, var(--b400), var(--b600)); border-radius: 10px; transition: width 0.4s; }
+  .quiz-counter { font-weight: 900; color: var(--b600); font-size: 0.88rem; white-space: nowrap; }
+
+  .quiz-question h3 {
+    font-family: 'Fredoka One', cursive; font-size: 1.35rem; color: var(--text);
+    margin-bottom: 6px; text-align: center; line-height: 1.4;
+  }
+  /* ─── QUIZ IMAGE ─── */
+  .q-image-wrap {
+    width: 100%; display: flex; justify-content: center; margin: 14px 0;
+  }
+  .img-emoji {
+    font-size: 5.5rem;
+    width: 130px; height: 120px;
+    background: var(--b50); border-radius: 20px; border: 2.5px solid var(--b100);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 4px 16px rgba(37,99,235,0.10);
+    animation: float 3s ease-in-out infinite;
+  }
+  .quiz-question .q-sub { text-align: center; color: var(--muted); font-size: 0.88rem; margin-bottom: 18px; }
+
+  .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+  .quiz-opt {
+    border: 2px solid var(--b100); border-radius: 12px; padding: 14px;
+    cursor: pointer; transition: all 0.22s; background: #fff;
+    font-weight: 700; font-size: 0.93rem; color: var(--text);
+    display: flex; align-items: center; gap: 9px; text-align: left;
+    font-family: 'Nunito', sans-serif;
+  }
+  .quiz-opt:hover { border-color: var(--b400); background: var(--b50); transform: translateY(-2px); }
+  .quiz-opt.correct { border-color: var(--green); background: #F0FDF4; color: #15803D; }
+  .quiz-opt.wrong   { border-color: var(--red);   background: #FEF2F2; color: #B91C1C; }
+  .quiz-opt .opt-lbl {
+    width: 28px; height: 28px; border-radius: 8px; background: var(--b100);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.78rem; font-weight: 900; color: var(--b700); flex-shrink: 0;
+  }
+  .quiz-opt.correct .opt-lbl { background: #DCFCE7; color: #15803D; }
+  .quiz-opt.wrong   .opt-lbl { background: #FEE2E2; color: #B91C1C; }
+
+  .quiz-feedback {
+    margin-top: 16px; padding: 14px 18px; border-radius: 12px;
+    text-align: center; font-weight: 700; font-size: 0.97rem; display: none;
+  }
+  .quiz-feedback.correct { background: #F0FDF4; color: #15803D; border: 1.5px solid #86EFAC; }
+  .quiz-feedback.wrong   { background: #FEF2F2; color: #B91C1C; border: 1.5px solid #FCA5A5; }
+
+  .quiz-nav { display: flex; justify-content: center; gap: 12px; margin-top: 18px; }
+
+  /* ─── BUTTONS ─── */
+  .btn {
+    padding: 11px 26px; border-radius: 40px; border: none; cursor: pointer;
+    font-weight: 800; font-size: 0.93rem; transition: all 0.25s;
+    font-family: 'Nunito', sans-serif; display: inline-flex; align-items: center; gap: 6px;
+  }
+  .btn-primary { background: linear-gradient(135deg, var(--b700), var(--b500)); color: #fff; box-shadow: 0 4px 14px rgba(37,99,235,0.28); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(37,99,235,0.36); }
+  .btn-success { background: linear-gradient(135deg, #16A34A, var(--green)); color: #fff; box-shadow: 0 4px 14px rgba(34,197,94,0.25); }
+  .btn-warning { background: linear-gradient(135deg, #D97706, var(--amber)); color: #fff; box-shadow: 0 4px 14px rgba(245,158,11,0.25); }
+  .btn-light   { background: var(--b50); color: var(--b700); border: 1.5px solid var(--b200); }
+  .btn-light:hover { background: var(--b100); }
+
+  /* ─── RESULT ─── */
+  .result-screen { text-align: center; padding: 32px 20px; animation: fadeIn 0.5s; }
+  .result-trophy { font-size: 5.5rem; margin-bottom: 14px; animation: bounce 1s infinite; }
+  .result-screen h2 { font-family: 'Fredoka One', cursive; font-size: 2rem; color: var(--text); }
+  .result-score { font-size: 3.2rem; font-family: 'Fredoka One', cursive; color: var(--b600); margin: 10px 0; }
+  .stars { font-size: 2.2rem; letter-spacing: 5px; margin: 8px 0; }
+  .result-msg { color: var(--muted); font-size: 0.97rem; margin-bottom: 22px; }
+
+  /* ─── MATCH GAME ─── */
+  .match-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .match-col { display: flex; flex-direction: column; gap: 9px; }
+  .match-col h4 { font-weight: 900; color: var(--b700); margin-bottom: 3px; text-align: center; font-size: 0.86rem; text-transform: uppercase; letter-spacing: 1px; }
+  .match-item {
+    background: #fff; border: 2px solid var(--b100); border-radius: 11px;
+    padding: 11px 14px; cursor: pointer; font-weight: 700; font-size: 0.93rem;
+    transition: all 0.22s; text-align: center; font-family: 'Nunito', sans-serif;
+  }
+  .match-item:hover  { border-color: var(--b400); background: var(--b50); }
+  .match-item.selected { border-color: var(--b500); background: var(--b100); color: var(--b700); }
+  .match-item.matched  { border-color: var(--green); background: #F0FDF4; color: #15803D; pointer-events: none; }
+  .match-item.wrong-flash { border-color: var(--red); background: #FEF2F2; animation: shake 0.4s; }
+  @keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+  /* ─── FILL IN ─── */
+  .fill-item {
+    background: #fff; border-radius: 13px; padding: 16px 18px;
+    box-shadow: var(--shadow); margin-bottom: 11px;
+    display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+    border: 1.5px solid var(--b100);
+  }
+  .fill-item .fi-icon { font-size: 1.9rem; }
+  .fill-sentence { font-size: 0.97rem; font-weight: 700; color: var(--text); }
+  .fill-input {
+    border: 2px solid var(--b200); border-radius: 9px; padding: 6px 13px;
+    font-size: 0.93rem; font-family: 'Nunito', sans-serif; font-weight: 700;
+    color: var(--b700); outline: none; width: 115px; text-align: center; transition: all 0.2s;
+  }
+  .fill-input:focus { border-color: var(--b500); }
+  .fill-input.correct { border-color: var(--green); background: #F0FDF4; }
+  .fill-input.wrong   { border-color: var(--red);   background: #FEF2F2; }
+
+  /* ─── WORD BANK ─── */
+  .word-bank {
+    background: var(--b50); border-radius: 13px; padding: 12px 16px;
+    margin-bottom: 14px; display: flex; flex-wrap: wrap; gap: 9px; align-items: center;
+    border: 1.5px solid var(--b100);
+  }
+  .word-bank > span { font-weight: 900; color: var(--b700); font-size: 0.78rem; }
+  .word-chip {
+    background: #fff; border: 1.5px solid var(--b300); border-radius: 20px;
+    padding: 5px 13px; cursor: pointer; font-weight: 700; font-size: 0.86rem;
+    color: var(--b700); transition: all 0.2s; font-family: 'Nunito', sans-serif;
+  }
+  .word-chip:hover { background: var(--b500); color: #fff; border-color: var(--b500); }
+  .word-chip.used   { opacity: 0.35; pointer-events: none; }
+
+  /* ─── ACHIEVEMENTS ─── */
+  .achievements {
+    display: grid; grid-template-columns: repeat(auto-fill,minmax(155px,1fr));
+    gap: 12px; margin-bottom: 26px;
+  }
+  .ach-card {
+    background: #fff; border-radius: 14px; padding: 17px 13px;
+    text-align: center; box-shadow: var(--shadow); border: 2px solid var(--b100);
+    transition: all 0.25s;
+  }
+  .ach-card.unlocked { border-color: var(--b300); background: var(--b50); }
+  .ach-icon { font-size: 2.5rem; margin-bottom: 7px; display: block; filter: grayscale(1) opacity(0.4); }
+  .ach-card.unlocked .ach-icon { filter: none; }
+  .ach-card h4 { font-weight: 900; font-size: 0.85rem; color: var(--text); }
+  .ach-card p  { font-size: 0.73rem; color: var(--muted); margin-top: 2px; }
+
+  /* ─── PROGRESS PAGE ─── */
+  .progress-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(215px,1fr)); gap: 14px; }
+  .prog-card { background: #fff; border-radius: 14px; padding: 18px; box-shadow: var(--shadow); border: 1.5px solid var(--b100); }
+  .prog-card h3 { font-weight: 900; font-size: 0.93rem; margin-bottom: 10px; display: flex; align-items: center; gap: 7px; }
+  .prog-bar { height: 8px; background: var(--b100); border-radius: 10px; overflow: hidden; margin-bottom: 5px; }
+  .prog-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--b400), var(--b600)); transition: width 0.6s; }
+  .prog-pct  { font-size: 0.8rem; font-weight: 800; color: var(--b600); }
+
+  /* ─── PAGES ─── */
+  .page { display: none; }
+  .page.active { display: block; animation: fadeUp 0.38s ease-out; }
+
+  /* ─── REVEAL ─── */
+  .reveal { opacity: 0; transform: translateY(16px); transition: all 0.48s; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ─── NOTIFICATION ─── */
+  .notif {
+    position: fixed; bottom: 24px; right: 20px;
+    background: var(--b700); color: #fff; border-radius: 14px;
+    padding: 12px 20px; font-weight: 800; font-size: 0.93rem;
+    box-shadow: 0 8px 28px rgba(30,64,175,0.35); z-index: 999;
+    transform: translateY(110px); transition: transform 0.38s; display: flex; align-items: center; gap: 8px;
+  }
+  .notif.show { transform: translateY(0); }
+
+  /* ─── RESPONSIVE ─── */
+  @media(max-width: 640px) {
+    .hero { flex-direction: column; padding: 22px; }
+    .hero-mascot { font-size: 3.5rem; }
+    .quiz-options { grid-template-columns: 1fr; }
+    .match-grid { grid-template-columns: 1fr; }
+    .header-inner { padding: 10px 14px; }
+    .logo-text h1 { font-size: 1.1rem; }
+    .q-image-wrap img, .q-image-wrap .img-placeholder { width: 140px; height: 110px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="logo">
+      <span class="logo-icon">🦜</span>
+      <div class="logo-text">
+        <h1>English for Nusantara Kids</h1>
+        <p>Kurikulum Merdeka · Kelas 3 &amp; 4 SD</p>
+      </div>
+    </div>
+    <div class="header-score">
+      <span class="star">⭐</span>
+      <strong id="totalScore">0</strong>
+      <span class="label">pts</span>
+    </div>
+  </div>
+</header>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <button class="nav-tab active" data-page="home"     onclick="showPage('home')">🏠 Beranda</button>
+    <button class="nav-tab"        data-page="materi"   onclick="showPage('materi')">📚 Materi</button>
+    <button class="nav-tab"        data-page="quiz"     onclick="showPage('quiz')">🎯 Kuis</button>
+    <button class="nav-tab"        data-page="games"    onclick="showPage('games')">🎮 Mini Games</button>
+    <button class="nav-tab"        data-page="progress" onclick="showPage('progress')">📊 Progres</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- HOME -->
+<div id="page-home" class="page active">
+  <div class="hero reveal">
+    <div class="hero-text">
+      <h2>Selamat Belajar <span>Bahasa Inggris!</span> 🌏</h2>
+      <p>Platform pembelajaran interaktif berbasis <strong>Kurikulum Merdeka</strong> untuk SD Kelas 3 &amp; 4. Yuk belajar sambil bermain!</p>
+      <div class="ref-box">
+        📖 Referensi: <em>English for Nusantara Kids</em> · Pusat Perbukuan Kemendikdasmen<br>
+        🔗 <a href="https://buku.kemendikdasmen.go.id/katalog" target="_blank">buku.kemendikdasmen.go.id</a> ·
+        <a href="https://buku.kemendikdasmen.go.id/katalog/bahasa-inggris-english-for-nusantara-kids-untuk-sd-mi-kelas-iii" target="_blank">Kelas 3</a> ·
+        <a href="https://buku.kemendikdasmen.go.id/katalog/bahasa-inggris-english-for-nusantara-kids-untuk-sd-mi-kelas-iv" target="_blank">Kelas 4</a>
+      </div>
+    </div>
+    <div class="hero-mascot">🦜</div>
+  </div>
+
+  <div class="section-title reveal">🎓 Pilih Kelas</div>
+  <div class="grade-selector reveal">
+    <button class="grade-btn active" id="gradeBtn3" onclick="selectGrade(3)">
+      <span style="font-size:1.7rem">🌱</span>
+      <div style="text-align:left">
+        <div>Kelas 3 SD</div>
+        <div style="font-size:0.75rem;opacity:0.75;font-weight:700">Fase B · Beginner</div>
+      </div>
+    </button>
+    <button class="grade-btn" id="gradeBtn4" onclick="selectGrade(4)">
+      <span style="font-size:1.7rem">🌟</span>
+      <div style="text-align:left">
+        <div>Kelas 4 SD</div>
+        <div style="font-size:0.75rem;opacity:0.75;font-weight:700">Fase B · Elementary</div>
+      </div>
+    </button>
+  </div>
+
+  <div class="section-title reveal">📖 Topik Pelajaran</div>
+  <div class="topics-grid reveal" id="topicsGrid"></div>
+
+  <div class="section-title reveal">🏆 Pencapaian</div>
+  <div class="achievements reveal" id="achievementsGrid"></div>
+</div>
+
+<!-- MATERI -->
+<div id="page-materi" class="page">
+  <div id="materiContent"></div>
+</div>
+
+<!-- QUIZ -->
+<div id="page-quiz" class="page">
+  <div class="quiz-area" id="quizContainer">
+    <div style="text-align:center;padding:40px">
+      <div style="font-size:3.8rem;margin-bottom:14px">🎯</div>
+      <h2 style="font-family:'Fredoka One',cursive;font-size:1.75rem;margin-bottom:10px">Pilih Topik Kuis!</h2>
+      <p style="color:var(--muted);margin-bottom:22px">Pilih materi di Beranda, lalu klik "Mulai Kuis"</p>
+      <button class="btn btn-primary" onclick="showPage('home')">🏠 Ke Beranda</button>
+    </div>
+  </div>
+</div>
+
+<!-- GAMES -->
+<div id="page-games" class="page">
+  <div class="section-title">🎮 Mini Games</div>
+  <div class="topics-grid">
+    <div class="topic-card" onclick="startGame('match')">
+      <span class="tc-icon">🔗</span><h3>Matching Game</h3><p>Cocokkan kata dengan artinya</p>
+    </div>
+    <div class="topic-card" onclick="startGame('fill')">
+      <span class="tc-icon">✏️</span><h3>Fill in the Blank</h3><p>Lengkapi kalimat</p>
+    </div>
+    <div class="topic-card" onclick="startGame('spell')">
+      <span class="tc-icon">🔤</span><h3>Word Spelling</h3><p>Susun huruf menjadi kata</p>
+    </div>
+    <div class="topic-card" onclick="startGame('memory')">
+      <span class="tc-icon">🃏</span><h3>Memory Card</h3><p>Temukan pasangan kartu</p>
+    </div>
+  </div>
+  <div id="gameArea"></div>
+</div>
+
+<!-- PROGRESS -->
+<div id="page-progress" class="page">
+  <div class="section-title">📊 Progres Belajar Saya</div>
+  <div class="progress-grid" id="progressGrid"></div>
+</div>
+
+</main>
+
+<div class="notif" id="notif">🎉 <span id="notifText"></span></div>
+
+<script>
+// ===================== CURRICULUM DATA =====================
+const curriculum = {
+  3: [
+    {
+      id:'greetings', icon:'👋', title:'Greetings & Introductions', sub:'Salam & Perkenalan', badge:'Unit 1', progress:0,
+      vocab:[
+        {e:'Hello',i:'Halo',em:'👋'},{e:'Good morning',i:'Selamat pagi',em:'🌅'},{e:'Good afternoon',i:'Selamat siang',em:'☀️'},
+        {e:'Good evening',i:'Selamat malam',em:'🌙'},{e:'My name is...',i:'Namaku...',em:'🏷️'},{e:'How are you?',i:'Apa kabar?',em:'🤔'},
+        {e:'I am fine',i:'Aku baik-baik saja',em:'😊'},{e:'Thank you',i:'Terima kasih',em:'🙏'},{e:"You're welcome",i:'Sama-sama',em:'😄'},
+        {e:'Goodbye',i:'Sampai jumpa',em:'👋'}
+      ],
+      dialogue:[
+        {who:'Budi',side:'left',av:'👦',text:'Good morning, Siti!',tr:'Selamat pagi, Siti!'},
+        {who:'Siti',side:'right',av:'👧',text:'Good morning, Budi! How are you?',tr:'Selamat pagi, Budi! Apa kabarmu?'},
+        {who:'Budi',side:'left',av:'👦',text:'I am fine, thank you! And you?',tr:'Aku baik-baik saja, terima kasih! Bagaimana denganmu?'},
+        {who:'Siti',side:'right',av:'👧',text:'I am fine too. My name is Siti.',tr:'Aku juga baik. Namaku Siti.'}
+      ],
+      grammar:{title:'Simple Greetings Pattern',rules:[
+        {formula:'Good + [morning/afternoon/evening]',example:'Good <em>morning</em>, everyone! / Good <em>afternoon</em>, teacher!'},
+        {formula:'My name is + [your name]',example:'My name is <em>Dina</em>. / My name is <em>Rian</em>.'},
+        {formula:'I am + [feeling]',example:'I am <em>fine</em>. / I am <em>happy</em>.'}
+      ]},
+      song:{title:'Hello Song 🎵',lines:['Hello, hello, how are you?','I am fine and how are you?','Good morning, good afternoon,','Good evening, goodbye too!']}
+    },
+    {
+      id:'family', icon:'👨‍👩‍👧‍👦', title:'My Family', sub:'Keluargaku', badge:'Unit 2', progress:0,
+      vocab:[
+        {e:'Father',i:'Ayah',em:'👨'},{e:'Mother',i:'Ibu',em:'👩'},{e:'Brother',i:'Kakak/Adik laki-laki',em:'👦'},
+        {e:'Sister',i:'Kakak/Adik perempuan',em:'👧'},{e:'Grandfather',i:'Kakek',em:'👴'},{e:'Grandmother',i:'Nenek',em:'👵'},
+        {e:'Uncle',i:'Paman',em:'🧔'},{e:'Aunt',i:'Bibi',em:'👩‍🦱'},{e:'Baby',i:'Bayi',em:'👶'},{e:'Family',i:'Keluarga',em:'🏠'}
+      ],
+      dialogue:[
+        {who:'Andi',side:'left',av:'👦',text:'This is my family.',tr:'Ini adalah keluargaku.'},
+        {who:'Andi',side:'left',av:'👦',text:'This is my father. His name is Pak Budi.',tr:'Ini adalah ayahku. Namanya Pak Budi.'},
+        {who:'Dina',side:'right',av:'👧',text:'How many brothers do you have?',tr:'Berapa saudara laki-laki yang kamu punya?'},
+        {who:'Andi',side:'left',av:'👦',text:'I have one brother and one sister.',tr:'Aku punya satu saudara laki-laki dan satu perempuan.'}
+      ],
+      grammar:{title:'Talking About Family',rules:[
+        {formula:'This is my + [family member]',example:'This is my <em>father</em>. / This is my <em>sister</em>.'},
+        {formula:'His/Her name is + [name]',example:'His name is <em>Budi</em>. / Her name is <em>Ani</em>.'},
+        {formula:'I have + [number] + [family member]',example:'I have <em>two brothers</em>. / I have <em>one sister</em>.'}
+      ]},
+      song:{title:'Family Song 🎵',lines:['Father, mother, sister, brother,','All together, one another,','Grandmother and grandfather too,','Family means the world to you!']}
+    },
+    {
+      id:'colors', icon:'🎨', title:'Colors & Shapes', sub:'Warna & Bentuk', badge:'Unit 3', progress:0,
+      vocab:[
+        {e:'Red',i:'Merah',em:'🔴'},{e:'Blue',i:'Biru',em:'🔵'},{e:'Green',i:'Hijau',em:'🟢'},
+        {e:'Yellow',i:'Kuning',em:'🟡'},{e:'Orange',i:'Oranye',em:'🟠'},{e:'Purple',i:'Ungu',em:'🟣'},
+        {e:'White',i:'Putih',em:'⬜'},{e:'Black',i:'Hitam',em:'⬛'},{e:'Pink',i:'Merah muda',em:'🩷'},
+        {e:'Brown',i:'Cokelat',em:'🟫'}
+      ],
+      dialogue:[
+        {who:'Guru',side:'left',av:'👩‍🏫',text:'What color is the sky?',tr:'Apa warna langit?'},
+        {who:'Siswa',side:'right',av:'✋',text:'The sky is blue!',tr:'Langit berwarna biru!'},
+        {who:'Guru',side:'left',av:'👩‍🏫',text:'What is your favorite color?',tr:'Apa warna favoritmu?'},
+        {who:'Siswa',side:'right',av:'✋',text:'My favorite color is yellow!',tr:'Warna favoritku adalah kuning!'}
+      ],
+      grammar:{title:'Describing Colors',rules:[
+        {formula:'The + [noun] + is + [color]',example:'The apple is <em>red</em>. / The sky is <em>blue</em>.'},
+        {formula:'My favorite color is + [color]',example:'My favorite color is <em>green</em>.'},
+        {formula:'I like + [color]',example:'I like <em>purple</em>. / I like <em>orange</em>.'}
+      ]},
+      song:{title:'Rainbow Song 🎵',lines:['Red and orange, yellow and green,','Blue and purple, colors are seen,','Rainbow, rainbow in the sky,','Beautiful colors flying high!']}
+    },
+    {
+      id:'numbers', icon:'🔢', title:'Numbers & Counting', sub:'Angka & Berhitung', badge:'Unit 4', progress:0,
+      vocab:[
+        {e:'One',i:'Satu',em:'1️⃣'},{e:'Two',i:'Dua',em:'2️⃣'},{e:'Three',i:'Tiga',em:'3️⃣'},
+        {e:'Four',i:'Empat',em:'4️⃣'},{e:'Five',i:'Lima',em:'5️⃣'},{e:'Six',i:'Enam',em:'6️⃣'},
+        {e:'Seven',i:'Tujuh',em:'7️⃣'},{e:'Eight',i:'Delapan',em:'8️⃣'},{e:'Nine',i:'Sembilan',em:'9️⃣'},
+        {e:'Ten',i:'Sepuluh',em:'🔟'}
+      ],
+      dialogue:[
+        {who:'Guru',side:'left',av:'👩‍🏫',text:'How old are you?',tr:'Berapa umurmu?'},
+        {who:'Rini',side:'right',av:'👧',text:'I am eight years old.',tr:'Aku berumur delapan tahun.'},
+        {who:'Guru',side:'left',av:'👩‍🏫',text:'How many students are in this class?',tr:'Berapa siswa di kelas ini?'},
+        {who:'Rini',side:'right',av:'👧',text:'There are twenty-five students.',tr:'Ada dua puluh lima siswa.'}
+      ],
+      grammar:{title:'Numbers in Sentences',rules:[
+        {formula:'I am + [number] + years old',example:'I am <em>nine</em> years old.'},
+        {formula:'There are + [number] + [noun]',example:'There are <em>five</em> books.'},
+        {formula:'[Number] + [noun]',example:'<em>Three</em> cats. / <em>Seven</em> apples.'}
+      ]},
+      song:{title:'Counting Song 🎵',lines:['One, two, three, four, five,','Once I caught a fish alive,','Six, seven, eight, nine, ten,','Then I let it go again!']}
+    }
+  ],
+  4: [
+    {
+      id:'activities', icon:'🏃', title:'Daily Activities', sub:'Aktivitas Sehari-hari', badge:'Unit 1', progress:0,
+      vocab:[
+        {e:'Wake up',i:'Bangun tidur',em:'⏰'},{e:'Eat breakfast',i:'Sarapan',em:'🍳'},{e:'Go to school',i:'Pergi ke sekolah',em:'🏫'},
+        {e:'Study',i:'Belajar',em:'📖'},{e:'Play',i:'Bermain',em:'⚽'},{e:'Read books',i:'Membaca buku',em:'📚'},
+        {e:'Wash hands',i:'Cuci tangan',em:'🧼'},{e:'Have lunch',i:'Makan siang',em:'🍱'},{e:'Watch TV',i:'Menonton TV',em:'📺'},
+        {e:'Sleep',i:'Tidur',em:'😴'}
+      ],
+      dialogue:[
+        {who:'Rima',side:'left',av:'👧',text:'What are you doing, Dito?',tr:'Apa yang sedang kamu lakukan, Dito?'},
+        {who:'Dito',side:'right',av:'👦',text:'I am reading a book.',tr:'Aku sedang membaca buku.'},
+        {who:'Rima',side:'left',av:'👧',text:'What do you usually do in the morning?',tr:'Apa yang biasanya kamu lakukan di pagi hari?'},
+        {who:'Dito',side:'right',av:'👦',text:'I wake up at 5, then I eat breakfast.',tr:'Aku bangun jam 5, lalu aku sarapan.'}
+      ],
+      grammar:{title:'Present Continuous & Simple Present',rules:[
+        {formula:'I am + [verb]-ing (sekarang)',example:'I am <em>reading</em>. / She is <em>playing</em>.'},
+        {formula:'I + [verb] + (every day)',example:'I <em>wake up</em> at 5. / I <em>eat breakfast</em> every morning.'},
+        {formula:'Do you + [verb]?',example:'<em>Do you</em> go to school? / <em>Do you</em> like reading?'}
+      ]},
+      song:{title:'Daily Routine Song 🎵',lines:['Wake up early, brush your teeth,','Eat your breakfast, tie your lace,','Go to school and learn and read,','Come back home at a good pace!']}
+    },
+    {
+      id:'food', icon:'🍎', title:'Food & Drinks', sub:'Makanan & Minuman', badge:'Unit 2', progress:0,
+      vocab:[
+        {e:'Rice',i:'Nasi',em:'🍚'},{e:'Noodles',i:'Mie',em:'🍜'},{e:'Egg',i:'Telur',em:'🥚'},
+        {e:'Chicken',i:'Ayam',em:'🍗'},{e:'Fish',i:'Ikan',em:'🐟'},{e:'Vegetables',i:'Sayuran',em:'🥦'},
+        {e:'Fruit',i:'Buah',em:'🍎'},{e:'Water',i:'Air',em:'💧'},{e:'Milk',i:'Susu',em:'🥛'},
+        {e:'Juice',i:'Jus',em:'🧃'}
+      ],
+      dialogue:[
+        {who:'Mia',side:'left',av:'👧',text:'What do you like to eat?',tr:'Makanan apa yang kamu suka?'},
+        {who:'Fajar',side:'right',av:'👦',text:'I like rice and chicken. It is delicious!',tr:'Aku suka nasi dan ayam. Enak sekali!'},
+        {who:'Mia',side:'left',av:'👧',text:'Do you eat vegetables?',tr:'Apakah kamu makan sayuran?'},
+        {who:'Fajar',side:'right',av:'👦',text:'Yes! I eat vegetables every day. They are healthy.',tr:'Ya! Aku makan sayuran setiap hari. Mereka sehat.'}
+      ],
+      grammar:{title:'Talking About Food',rules:[
+        {formula:'I like + [food/drink]',example:'I like <em>rice</em>. / I like <em>milk</em>.'},
+        {formula:"I don't like + [food]",example:"I don't like <em>bitter vegetables</em>."},
+        {formula:'[Food] is + [adjective]',example:'The chicken is <em>delicious</em>. / Vegetables are <em>healthy</em>.'}
+      ]},
+      song:{title:'Healthy Food Song 🎵',lines:['Eat your rice and eat your greens,','Drink your milk and eat your beans,','Fruits and fish are good for you,','Stay healthy in all you do!']}
+    },
+    {
+      id:'animals', icon:'🐾', title:'Animals Around Us', sub:'Hewan di Sekitar Kita', badge:'Unit 3', progress:0,
+      vocab:[
+        {e:'Cat',i:'Kucing',em:'🐱'},{e:'Dog',i:'Anjing',em:'🐶'},{e:'Bird',i:'Burung',em:'🐦'},
+        {e:'Fish',i:'Ikan',em:'🐠'},{e:'Rabbit',i:'Kelinci',em:'🐰'},{e:'Cow',i:'Sapi',em:'🐄'},
+        {e:'Chicken',i:'Ayam',em:'🐔'},{e:'Duck',i:'Bebek',em:'🦆'},{e:'Butterfly',i:'Kupu-kupu',em:'🦋'},
+        {e:'Crocodile',i:'Buaya',em:'🐊'}
+      ],
+      dialogue:[
+        {who:'Rina',side:'left',av:'👧',text:'What is your favorite animal?',tr:'Hewan apa favoritmu?'},
+        {who:'Bayu',side:'right',av:'👦',text:'My favorite animal is a cat.',tr:'Hewan favoritku adalah kucing.'},
+        {who:'Rina',side:'left',av:'👧',text:'Why do you like cats?',tr:'Mengapa kamu suka kucing?'},
+        {who:'Bayu',side:'right',av:'👦',text:'Because cats are cute and friendly.',tr:'Karena kucing lucu dan ramah.'}
+      ],
+      grammar:{title:'Describing Animals',rules:[
+        {formula:'A/An + [animal] + can + [verb]',example:'A <em>bird</em> can fly. / A <em>fish</em> can swim.'},
+        {formula:'[Animal] is/are + [adjective]',example:'Cats are <em>cute</em>. / Crocodiles are <em>dangerous</em>.'},
+        {formula:'I have + [number] + [animal]',example:'I have <em>one</em> dog. / I have <em>three</em> fish.'}
+      ]},
+      song:{title:'Animal Song 🎵',lines:['The cat says meow, the dog says woof,','The duck says quack upon the roof,','The cow says moo, the bird can fly,','Animals, animals, my oh my!']}
+    },
+    {
+      id:'school', icon:'🏫', title:'School & Classroom', sub:'Sekolah & Kelas', badge:'Unit 4', progress:0,
+      vocab:[
+        {e:'Pencil',i:'Pensil',em:'✏️'},{e:'Book',i:'Buku',em:'📖'},{e:'Ruler',i:'Penggaris',em:'📏'},
+        {e:'Eraser',i:'Penghapus',em:'🩹'},{e:'Bag',i:'Tas',em:'🎒'},{e:'Chair',i:'Kursi',em:'🪑'},
+        {e:'Table',i:'Meja',em:'🪵'},{e:'Blackboard',i:'Papan tulis',em:'🖤'},{e:'Teacher',i:'Guru',em:'👩‍🏫'},
+        {e:'Classroom',i:'Ruang kelas',em:'🏫'}
+      ],
+      dialogue:[
+        {who:'Guru',side:'left',av:'👩‍🏫',text:'Open your books, please!',tr:'Buka bukumu, tolong!'},
+        {who:'Siswa',side:'right',av:'✋',text:"Yes, ma'am.",tr:'Ya, bu guru.'},
+        {who:'Guru',side:'left',av:'👩‍🏫',text:'Can you give me your pencil?',tr:'Bisakah kamu memberikanku pensilmu?'},
+        {who:'Siswa',side:'right',av:'✋',text:"Here you are, ma'am.",tr:'Ini bu guru.'}
+      ],
+      grammar:{title:'Classroom Instructions',rules:[
+        {formula:'Open/Close your + [thing]',example:'<em>Open</em> your book. / <em>Close</em> your bag.'},
+        {formula:'Please + [action]',example:'<em>Please</em> sit down. / <em>Please</em> be quiet.'},
+        {formula:'Can you + [verb]?',example:'<em>Can you</em> help me? / <em>Can you</em> read this?'}
+      ]},
+      song:{title:'School Song 🎵',lines:["I love my school, I love to learn,","Every day it's my turn,","Pencil, book, and ruler too,","School is fun for me and you!"]}
+    }
+  ]
+};
+
+// ===================== QUIZ DATA  =====================
+// img field: filename WITHOUT extension. Rendered as <img src="filename.jpg">
+// Kelas 3: kelas3image1 … kelas3image20  (5 soal × 4 topik)
+// Kelas 4: kelas4image1 … kelas4image20
+const quizData = {
+  greetings:[
+    {q:'How do you greet someone in the morning?',img:'kelas3image1',fallback:'🌅',opts:[{t:'Good morning',c:true},{t:'Good night',c:false},{t:'Good evening',c:false},{t:'Goodbye',c:false}]},
+    {q:'What do you say when someone asks "How are you?"',img:'kelas3image2',fallback:'🤔',opts:[{t:'I am fine, thank you!',c:true},{t:'My name is Budi',c:false},{t:'Good morning',c:false},{t:'See you later',c:false}]},
+    {q:'What is the Indonesian meaning of "Thank you"?',img:'kelas3image3',fallback:'🙏',opts:[{t:'Terima kasih',c:true},{t:'Selamat pagi',c:false},{t:'Sama-sama',c:false},{t:'Apa kabar',c:false}]},
+    {q:'Choose the correct greeting for evening time:',img:'kelas3image4',fallback:'🌙',opts:[{t:'Good evening',c:true},{t:'Good morning',c:false},{t:'Good afternoon',c:false},{t:'Good night',c:false}]},
+    {q:'How do you say "Namaku..." in English?',img:'kelas3image5',fallback:'🏷️',opts:[{t:'My name is...',c:true},{t:'I am fine',c:false},{t:'How are you?',c:false},{t:'Good morning',c:false}]}
+  ],
+  family:[
+    {q:'What is the English word for "Ayah"?',img:'kelas3image6',fallback:'👨',opts:[{t:'Father',c:true},{t:'Mother',c:false},{t:'Brother',c:false},{t:'Uncle',c:false}]},
+    {q:'How do you say "Nenek" in English?',img:'kelas3image7',fallback:'👵',opts:[{t:'Grandmother',c:true},{t:'Aunt',c:false},{t:'Mother',c:false},{t:'Sister',c:false}]},
+    {q:'Fill in: "_____ name is Pak Budi." (laki-laki)',img:'kelas3image8',fallback:'🏷️',opts:[{t:'His',c:true},{t:'Her',c:false},{t:'My',c:false},{t:'Your',c:false}]},
+    {q:'What is the correct sentence?',img:'kelas3image9',fallback:'👨‍👩‍👧',opts:[{t:'This is my mother.',c:true},{t:'This am my mother.',c:false},{t:'This are my mother.',c:false},{t:'This be my mother.',c:false}]},
+    {q:'How do you say "Aku punya dua saudara perempuan"?',img:'kelas3image10',fallback:'👧',opts:[{t:'I have two sisters.',c:true},{t:'I have two brothers.',c:false},{t:'I have one sister.',c:false},{t:'I am two sisters.',c:false}]}
+  ],
+  colors:[
+    {q:'What color is a banana?',img:'kelas3image11',fallback:'🍌',opts:[{t:'Yellow',c:true},{t:'Red',c:false},{t:'Blue',c:false},{t:'Green',c:false}]},
+    {q:'What is the English word for "Merah"?',img:'kelas3image12',fallback:'🔴',opts:[{t:'Red',c:true},{t:'Blue',c:false},{t:'Pink',c:false},{t:'Orange',c:false}]},
+    {q:'The sky is...',img:'kelas3image13',fallback:'🌤️',opts:[{t:'Blue',c:true},{t:'Green',c:false},{t:'Yellow',c:false},{t:'Purple',c:false}]},
+    {q:'"Rumput berwarna..." in English:',img:'kelas3image14',fallback:'🌿',opts:[{t:'The grass is green',c:true},{t:'The grass is blue',c:false},{t:'The grass is yellow',c:false},{t:'The grass is red',c:false}]},
+    {q:'How many colors are in a rainbow?',img:'kelas3image15',fallback:'🌈',opts:[{t:'Seven',c:true},{t:'Five',c:false},{t:'Six',c:false},{t:'Eight',c:false}]}
+  ],
+  numbers:[
+    {q:'How do you say "Delapan" in English?',img:'kelas3image16',fallback:'8️⃣',opts:[{t:'Eight',c:true},{t:'Six',c:false},{t:'Nine',c:false},{t:'Seven',c:false}]},
+    {q:'"I am _____ years old." (umur 9)',img:'kelas3image17',fallback:'🎂',opts:[{t:'nine',c:true},{t:'ten',c:false},{t:'eight',c:false},{t:'seven',c:false}]},
+    {q:'What comes after "seven"?',img:'kelas3image18',fallback:'🔢',opts:[{t:'Eight',c:true},{t:'Six',c:false},{t:'Nine',c:false},{t:'Five',c:false}]},
+    {q:'"Lima" in English is...',img:'kelas3image19',fallback:'5️⃣',opts:[{t:'Five',c:true},{t:'Four',c:false},{t:'Six',c:false},{t:'Three',c:false}]},
+    {q:'There are _____ fingers on two hands.',img:'kelas3image20',fallback:'🖐️',opts:[{t:'Ten',c:true},{t:'Eight',c:false},{t:'Five',c:false},{t:'Seven',c:false}]}
+  ],
+  activities:[
+    {q:'What does "I am reading a book" mean?',img:'kelas4image1',fallback:'📖',opts:[{t:'Aku sedang membaca buku',c:true},{t:'Aku suka membaca',c:false},{t:'Aku membaca kemarin',c:false},{t:'Buku saya',c:false}]},
+    {q:'Choose the correct present continuous:',img:'kelas4image2',fallback:'⚽',opts:[{t:'She is playing football.',c:true},{t:'She play football.',c:false},{t:'She are playing football.',c:false},{t:'She played football.',c:false}]},
+    {q:'What do you do in the morning? "I _____ at 5 AM."',img:'kelas4image3',fallback:'⏰',opts:[{t:'wake up',c:true},{t:'waking up',c:false},{t:'am wake',c:false},{t:'woke',c:false}]},
+    {q:'"Do you go to school?" — correct answer:',img:'kelas4image4',fallback:'🏫',opts:[{t:'Yes, I do.',c:true},{t:'Yes, I am.',c:false},{t:'Yes, I go.',c:false},{t:'Yes, I does.',c:false}]},
+    {q:'What is "Bermain" in English?',img:'kelas4image5',fallback:'🎮',opts:[{t:'Play',c:true},{t:'Read',c:false},{t:'Sleep',c:false},{t:'Eat',c:false}]}
+  ],
+  food:[
+    {q:'What is "Nasi" in English?',img:'kelas4image6',fallback:'🍚',opts:[{t:'Rice',c:true},{t:'Bread',c:false},{t:'Noodles',c:false},{t:'Cake',c:false}]},
+    {q:'Which food is HEALTHY?',img:'kelas4image7',fallback:'🥦',opts:[{t:'Vegetables',c:true},{t:'Candy',c:false},{t:'Chips',c:false},{t:'Soda',c:false}]},
+    {q:'"I like milk." Artinya...',img:'kelas4image8',fallback:'🥛',opts:[{t:'Aku suka susu',c:true},{t:'Aku tidak suka susu',c:false},{t:'Susuku enak',c:false},{t:'Minum susu',c:false}]},
+    {q:'"The chicken is _____."',img:'kelas4image9',fallback:'🍗',opts:[{t:'delicious',c:true},{t:'deliciousing',c:false},{t:'delicioused',c:false},{t:'a delicious',c:false}]},
+    {q:'What is the English word for "Buah"?',img:'kelas4image10',fallback:'🍎',opts:[{t:'Fruit',c:true},{t:'Vegetable',c:false},{t:'Fish',c:false},{t:'Egg',c:false}]}
+  ],
+  animals:[
+    {q:'What animal says "meow"?',img:'kelas4image11',fallback:'🐱',opts:[{t:'Cat',c:true},{t:'Dog',c:false},{t:'Bird',c:false},{t:'Cow',c:false}]},
+    {q:'Which animal can fly?',img:'kelas4image12',fallback:'🦋',opts:[{t:'Butterfly',c:true},{t:'Fish',c:false},{t:'Rabbit',c:false},{t:'Cow',c:false}]},
+    {q:'"Kelinci" in English is...',img:'kelas4image13',fallback:'🐰',opts:[{t:'Rabbit',c:true},{t:'Cat',c:false},{t:'Duck',c:false},{t:'Bird',c:false}]},
+    {q:'"A bird can _____."',img:'kelas4image14',fallback:'🐦',opts:[{t:'fly',c:true},{t:'swim',c:false},{t:'run fast',c:false},{t:'bark',c:false}]},
+    {q:'Which sentence is correct?',img:'kelas4image15',fallback:'🐄',opts:[{t:'Cows are big.',c:true},{t:'Cows is big.',c:false},{t:'Cow are big.',c:false},{t:'A cows are big.',c:false}]}
+  ],
+  school:[
+    {q:'What is "Pensil" in English?',img:'kelas4image16',fallback:'✏️',opts:[{t:'Pencil',c:true},{t:'Pen',c:false},{t:'Ruler',c:false},{t:'Eraser',c:false}]},
+    {q:'"Open your _____, please!" (buku)',img:'kelas4image17',fallback:'📖',opts:[{t:'book',c:true},{t:'bag',c:false},{t:'chair',c:false},{t:'table',c:false}]},
+    {q:'What is "Penghapus" in English?',img:'kelas4image18',fallback:'🩹',opts:[{t:'Eraser',c:true},{t:'Pencil',c:false},{t:'Ruler',c:false},{t:'Book',c:false}]},
+    {q:'"Can you _____ me?" (bantu)',img:'kelas4image19',fallback:'🙋',opts:[{t:'help',c:true},{t:'helps',c:false},{t:'helped',c:false},{t:'helping',c:false}]},
+    {q:'"Please sit _____."',img:'kelas4image20',fallback:'🪑',opts:[{t:'down',c:true},{t:'up',c:false},{t:'in',c:false},{t:'on',c:false}]}
+  ]
+};
+
+
+
+// ===================== STATE =====================
+let currentGrade = 3;
+let currentTopic = null;
+let quizState = { current:0, score:0, topicId:null, answered:false };
+let totalScore = 0;
+let progressData = {};
+Object.keys(quizData).forEach(k => { progressData[k] = 0; });
+
+// ===================== RENDER =====================
+function renderTopics() {
+  const topics = curriculum[currentGrade];
+  document.getElementById('topicsGrid').innerHTML = topics.map(t => `
+    <div class="topic-card ${currentTopic===t.id?'active':''}" onclick="openTopic('${t.id}')">
+      <span class="badge">${t.badge}</span>
+      <span class="tc-icon">${t.icon}</span>
+      <h3>${t.title}</h3>
+      <p>${t.sub}</p>
+      <div class="progress-bar"><div class="progress-fill" style="width:${progressData[t.id]||0}%"></div></div>
+    </div>`).join('');
+}
+
+function renderAchievements() {
+  const items = [
+    {icon:'🌟',title:'First Step!',desc:'Buka topik pertama',unlocked: Object.values(progressData).some(v=>v>0)},
+    {icon:'🎯',title:'Quiz Master!',desc:'Selesaikan 1 kuis',unlocked: Object.values(progressData).filter(v=>v>=80).length>=1},
+    {icon:'🏆',title:'Top Scorer!',desc:'Raih 200 poin',unlocked: totalScore>=200},
+    {icon:'📚',title:'Bookworm!',desc:'Baca 3 materi',unlocked: Object.values(progressData).filter(v=>v>0).length>=3},
+    {icon:'💙',title:'Blue Star!',desc:'Selesaikan 2 topik',unlocked: Object.values(progressData).filter(v=>v>=80).length>=2},
+    {icon:'🦜',title:'Nusantara Kid!',desc:'Selesaikan 4 topik',unlocked: Object.values(progressData).filter(v=>v>=80).length>=4}
+  ];
+  document.getElementById('achievementsGrid').innerHTML = items.map(a=>`
+    <div class="ach-card ${a.unlocked?'unlocked':''}">
+      <span class="ach-icon">${a.icon}</span>
+      <h4>${a.title}</h4>
+      <p>${a.desc}</p>
+    </div>`).join('');
+}
+
+function renderProgress() {
+  const allTopics = [...curriculum[3],...curriculum[4]];
+  document.getElementById('progressGrid').innerHTML = allTopics.map(t=>{
+    const pct = progressData[t.id]||0;
+    const g = curriculum[3].find(x=>x.id===t.id) ? 3 : 4;
+    return `<div class="prog-card">
+      <h3>${t.icon} ${t.title}</h3>
+      <div style="font-size:0.75rem;color:var(--muted);margin-bottom:8px">Kelas ${g} · ${t.badge}</div>
+      <div class="prog-bar"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="prog-pct">${pct}% selesai</div>
+    </div>`;
+  }).join('');
+}
+
+function openTopic(id) {
+  currentTopic = id;
+  let topic = null;
+  for(const g of [3,4]) { const f=curriculum[g].find(t=>t.id===id); if(f){topic=f;break;} }
+  if(!topic) return;
+  renderTopics();
+  showPage('materi');
+  const mc = document.getElementById('materiContent');
+  mc.innerHTML = `
+    <div class="lesson-header">
+      <div>
+        <h2>${topic.icon} ${topic.title}</h2>
+        <p>${topic.sub} · ${topic.badge}</p>
+      </div>
+      <span class="lh-icon">${topic.icon}</span>
+    </div>
+
+    <div class="section-title">📝 Kosa Kata (Vocabulary)</div>
+    <div class="vocab-grid">
+      ${topic.vocab.map(v=>`
+        <div class="vocab-card" onclick="speakWord('${v.e}')">
+          <span class="vc-emoji">${v.em}</span>
+          <div class="vc-en">${v.e}</div>
+          <div class="vc-id">${v.i}</div>
+          <button class="sound-btn" onclick="speakWord('${v.e}');event.stopPropagation()">🔊 Listen</button>
+        </div>`).join('')}
+    </div>
+
+    <div class="section-title" style="margin-top:26px">💬 Percakapan (Dialogue)</div>
+    <div class="dialogue-box">
+      <h3>📖 Let's Read!</h3>
+      ${topic.dialogue.map(d=>`
+        <div class="bubble ${d.side==='right'?'right':''}">
+          <div class="bubble-avatar">${d.av}</div>
+          <div class="bubble-text">
+            <strong>${d.who}</strong>
+            <p>${d.text}</p>
+            <p class="translation">🇮🇩 ${d.tr}</p>
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div class="section-title">📐 Grammar</div>
+    <div class="grammar-box">
+      <h3>📌 ${topic.grammar.title}</h3>
+      ${topic.grammar.rules.map(r=>`
+        <div class="grammar-rule">
+          <div class="formula">🔷 ${r.formula}</div>
+          <div class="example">✅ ${r.example}</div>
+        </div>`).join('')}
+    </div>
+
+    <div class="section-title">🎵 Song & Chant</div>
+    <div class="song-box">
+      <h3>${topic.song.title}</h3>
+      ${topic.song.lines.map(l=>`<div class="song-line">🎶 ${l}</div>`).join('')}
+    </div>
+
+    <div style="text-align:center;margin-top:26px">
+      <button class="btn btn-primary" onclick="startQuizForTopic('${topic.id}')">🎯 Mulai Kuis Sekarang!</button>
+    </div>
+  `;
+  if(!progressData[id]) { progressData[id]=20; }
+  renderAchievements();
+}
+
+// ===================== QUIZ =====================
+function startQuizForTopic(topicId) {
+  quizState = { current:0, score:0, topicId:topicId, answered:false };
+  showPage('quiz');
+  renderQuiz();
+}
+
+function renderQuiz() {
+  const qs = quizData[quizState.topicId];
+  if(!qs) { document.getElementById('quizContainer').innerHTML='<p style="text-align:center;padding:40px">Kuis tidak tersedia.</p>'; return; }
+  const q = qs[quizState.current];
+  const pct = (quizState.current/qs.length)*100;
+  const topicObj = [...curriculum[3],...curriculum[4]].find(t=>t.id===quizState.topicId);
+  const labels = ['A','B','C','D'];
+
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="quiz-header">
+      <div class="quiz-topic-label">${topicObj?topicObj.icon:''} ${topicObj?topicObj.title:''}</div>
+      <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+      <div class="quiz-counter">Soal ${quizState.current+1}/${qs.length}</div>
+    </div>
+    <div class="quiz-question">
+      <h3>${q.q}</h3>
+      ${`<div class="q-image-wrap"><div class="img-emoji">${q.fallback}</div></div>`}
+      <p class="q-sub">Pilih jawaban yang benar! 👆</p>
+      <div class="quiz-options">
+        ${q.opts.map((o,i)=>`
+          <button class="quiz-opt" id="opt${i}" onclick="answerQuiz(${i},${o.c},${q.opts.findIndex(x=>x.c)})">
+            <span class="opt-lbl">${labels[i]}</span>
+            ${o.t}
+          </button>`).join('')}
+      </div>
+      <div class="quiz-feedback" id="qfeedback"></div>
+    </div>
+    <div class="quiz-nav">
+      <button class="btn btn-primary" id="nextBtn" style="display:none" onclick="nextQuestion()">Lanjut ➡️</button>
+    </div>
+  `;
+}
+
+function answerQuiz(chosen, isCorrect, correctIdx) {
+  if(quizState.answered) return;
+  quizState.answered = true;
+  document.querySelectorAll('.quiz-opt').forEach(o=>o.style.pointerEvents='none');
+  document.getElementById(`opt${chosen}`).classList.add(isCorrect?'correct':'wrong');
+  document.getElementById(`opt${correctIdx}`).classList.add('correct');
+  const fb = document.getElementById('qfeedback');
+  fb.style.display='block';
+  if(isCorrect){
+    quizState.score++;
+    fb.className='quiz-feedback correct';
+    fb.innerHTML='✅ Benar! Bagus sekali! 🎉';
+    totalScore+=10; document.getElementById('totalScore').textContent=totalScore;
+    showNotif('✅ Jawaban benar! +10 poin');
+  } else {
+    fb.className='quiz-feedback wrong';
+    const correct = quizData[quizState.topicId][quizState.current].opts[correctIdx].t;
+    fb.innerHTML=`❌ Kurang tepat. Jawaban benar: <strong>${correct}</strong>`;
+  }
+  document.getElementById('nextBtn').style.display='inline-flex';
+}
+
+function nextQuestion() {
+  quizState.current++;
+  quizState.answered=false;
+  if(quizState.current >= quizData[quizState.topicId].length) showResult();
+  else renderQuiz();
+}
+
+function showResult() {
+  const qs = quizData[quizState.topicId];
+  const pct = Math.round((quizState.score/qs.length)*100);
+  progressData[quizState.topicId] = Math.max(progressData[quizState.topicId]||0, pct);
+  const stars = pct>=80?'⭐⭐⭐':pct>=60?'⭐⭐':pct>=40?'⭐':'';
+  const msg = pct>=80?'Luar biasa! Kamu hebat! 🏆':pct>=60?'Bagus! Terus semangat! 💪':pct>=40?'Cukup baik! Coba lagi ya! 😊':'Jangan menyerah! Belajar lagi! 📚';
+  document.getElementById('quizContainer').innerHTML = `
+    <div class="result-screen">
+      <div class="result-trophy">${pct>=80?'🏆':pct>=60?'🥈':'🎖️'}</div>
+      <h2>Kuis Selesai!</h2>
+      <div class="result-score">${quizState.score}/${qs.length}</div>
+      <div class="stars">${stars}</div>
+      <p class="result-msg">${msg}</p>
+      <div style="background:var(--b50);border-radius:12px;padding:14px 18px;margin-bottom:20px;border:1.5px solid var(--b100)">
+        <div style="font-weight:800;margin-bottom:6px">Skor: ${pct}%</div>
+        <div class="quiz-progress-bar" style="margin:0">
+          <div class="quiz-progress-fill" style="width:${pct}%"></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+        <button class="btn btn-warning" onclick="startQuizForTopic('${quizState.topicId}')">🔄 Ulangi</button>
+        <button class="btn btn-primary" onclick="showPage('home')">🏠 Beranda</button>
+        <button class="btn btn-success" onclick="openTopic('${quizState.topicId}')">📖 Baca Lagi</button>
+      </div>
+    </div>
+  `;
+  renderAchievements(); renderProgress();
+  showNotif(`🎉 Kuis selesai! Skor: ${pct}%`);
+}
+
+// ===================== GAMES =====================
+const matchPairs = [
+  {en:'Cat 🐱',id:'Kucing'},{en:'Dog 🐶',id:'Anjing'},{en:'Bird 🐦',id:'Burung'},
+  {en:'Fish 🐠',id:'Ikan'},{en:'Rabbit 🐰',id:'Kelinci'},{en:'Butterfly 🦋',id:'Kupu-kupu'}
+];
+const fillItems = [
+  {icon:'🍎',sentence:'The apple is ___.', answer:'red',  hint:'merah'},
+  {icon:'⏰',sentence:'I ___ up at 6 AM.',  answer:'wake', hint:'bangun'},
+  {icon:'📖',sentence:'She is ___ a book.', answer:'reading',hint:'membaca'},
+  {icon:'👨',sentence:'This is my ___.', answer:'father', hint:'ayah'},
+  {icon:'🔵',sentence:'The sky is ___.', answer:'blue',  hint:'biru'}
+];
+
+let matchSelEnIdx=null,matchSelIdIdx=null,matchSelEnPair=null,matchedCount=0;
+
+function startGame(type) {
+  const area = document.getElementById('gameArea');
+  if(type==='match') {
+    matchSelEnIdx=null;matchSelIdIdx=null;matchSelEnPair=null;matchedCount=0;
+    const sEn=[...matchPairs].sort(()=>Math.random()-0.5);
+    const sId=[...matchPairs].sort(()=>Math.random()-0.5);
+    area.innerHTML=`
+      <div class="section-title" style="margin-top:22px">🔗 Matching Game — Cocokkan Kata!</div>
+      <div class="dialogue-box">
+        <p style="color:var(--muted);margin-bottom:14px;font-size:0.88rem">Klik kata Bahasa Inggris, lalu klik artinya dalam Bahasa Indonesia!</p>
+        <div class="match-grid">
+          <div class="match-col">
+            <h4>🇬🇧 English</h4>
+            ${sEn.map((p,i)=>`<div class="match-item" id="en-${i}" data-word="${p.en}" data-pair="${p.id}" onclick="selectMatch('en',${i},'${p.en}','${p.id}')">${p.en}</div>`).join('')}
+          </div>
+          <div class="match-col">
+            <h4>🇮🇩 Indonesian</h4>
+            ${sId.map((p,i)=>`<div class="match-item" id="id-${i}" data-word="${p.id}" data-pair="${p.en}" onclick="selectMatch('id',${i},'${p.id}','${p.en}')">${p.id}</div>`).join('')}
+          </div>
+        </div>
+        <div id="matchMsg" style="text-align:center;margin-top:14px;font-weight:800;color:var(--b600);min-height:24px"></div>
+      </div>`;
+  } else if(type==='fill') {
+    area.innerHTML=`
+      <div class="section-title" style="margin-top:22px">✏️ Fill in the Blank!</div>
+      <div class="word-bank">
+        <span>Word Bank: </span>
+        ${['red','wake','reading','father','blue'].map(w=>`<div class="word-chip" id="chip-${w}" onclick="useChip('${w}')">${w}</div>`).join('')}
+      </div>
+      <div>
+        ${fillItems.map((f,i)=>`
+          <div class="fill-item">
+            <span class="fi-icon">${f.icon}</span>
+            <span class="fill-sentence">${f.sentence.replace('___',`<input class="fill-input" id="fill${i}" placeholder="?" data-ans="${f.answer}" onkeyup="checkFill(${i})">`)}</span>
+            <span style="font-size:0.78rem;color:var(--muted)">(${f.hint})</span>
+          </div>`).join('')}
+      </div>
+      <div style="text-align:center;margin-top:14px;display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-primary" onclick="checkAllFill()">✅ Periksa Semua!</button>
+        <button class="btn btn-light" onclick="startGame('fill')">🔄 Reset</button>
+      </div>
+      <div id="fillResult" style="text-align:center;margin-top:12px;font-weight:800;display:none"></div>`;
+  } else if(type==='spell') {
+    spellIdx=0; spellAnswer=[]; renderSpelling();
+  } else if(type==='memory') {
+    startMemory();
+  }
+}
+
+function selectMatch(lang,idx,word,pair) {
+  if(lang==='en') {
+    if(matchSelEnIdx!==null){const p=document.getElementById(`en-${matchSelEnIdx}`);if(p&&!p.classList.contains('matched'))p.classList.remove('selected');}
+    matchSelEnIdx=idx; matchSelEnPair=pair;
+    document.getElementById(`en-${idx}`).classList.add('selected');
+    if(matchSelIdIdx!==null) checkMatchPair();
+  } else {
+    if(matchSelIdIdx!==null){const p=document.getElementById(`id-${matchSelIdIdx}`);if(p&&!p.classList.contains('matched'))p.classList.remove('selected');}
+    matchSelIdIdx=idx;
+    document.getElementById(`id-${idx}`).classList.add('selected');
+    if(matchSelEnIdx!==null) checkMatchPair();
+  }
+}
+function checkMatchPair() {
+  const eEl=document.getElementById(`en-${matchSelEnIdx}`);
+  const iEl=document.getElementById(`id-${matchSelIdIdx}`);
+  if(iEl.dataset.word===matchSelEnPair) {
+    eEl.classList.remove('selected');eEl.classList.add('matched');
+    iEl.classList.remove('selected');iEl.classList.add('matched');
+    matchedCount++; totalScore+=5; document.getElementById('totalScore').textContent=totalScore;
+    showNotif('✅ Cocok! +5 poin');
+    if(matchedCount===matchPairs.length){
+      document.getElementById('matchMsg').innerHTML='🏆 Selamat! Semua cocok! +20 poin!';
+      totalScore+=20; document.getElementById('totalScore').textContent=totalScore;
+    }
+  } else {
+    eEl.classList.add('wrong-flash'); iEl.classList.add('wrong-flash');
+    setTimeout(()=>{eEl.classList.remove('selected','wrong-flash');iEl.classList.remove('selected','wrong-flash');},520);
+  }
+  matchSelEnIdx=null; matchSelIdIdx=null; matchSelEnPair=null;
+}
+
+function useChip(word) {
+  for(let i=0;i<fillItems.length;i++){
+    const inp=document.getElementById(`fill${i}`);
+    if(inp&&inp.value===''){inp.value=word;document.getElementById(`chip-${word}`).classList.add('used');return;}
+  }
+}
+function checkFill(idx){
+  const inp=document.getElementById(`fill${idx}`);
+  if(inp.value.toLowerCase().trim()===inp.dataset.ans){inp.classList.add('correct');inp.classList.remove('wrong');}
+  else inp.classList.remove('correct');
+}
+function checkAllFill(){
+  let correct=0;
+  fillItems.forEach((f,i)=>{
+    const inp=document.getElementById(`fill${i}`);
+    if(inp.value.toLowerCase().trim()===f.answer){inp.classList.add('correct');inp.classList.remove('wrong');correct++;}
+    else{inp.classList.add('wrong');inp.classList.remove('correct');}
+  });
+  const res=document.getElementById('fillResult');res.style.display='block';
+  if(correct===fillItems.length){
+    res.style.color='var(--green)';res.innerHTML=`🏆 Sempurna! ${correct}/${fillItems.length} benar! +30 poin!`;
+    totalScore+=30;document.getElementById('totalScore').textContent=totalScore;showNotif('🎉 Fill in the Blank sempurna!');
+  } else {res.style.color='var(--red)';res.innerHTML=`📝 ${correct}/${fillItems.length} benar. Coba lagi!`;}
+}
+
+// Spelling
+const spellWords=[{word:'HELLO',hint:'Halo',emoji:'👋'},{word:'APPLE',hint:'Apel',emoji:'🍎'},{word:'SCHOOL',hint:'Sekolah',emoji:'🏫'},{word:'FAMILY',hint:'Keluarga',emoji:'👨‍👩‍👧‍👦'},{word:'WATER',hint:'Air',emoji:'💧'}];
+let spellIdx=0,spellAnswer=[];
+function renderSpelling(){
+  if(spellIdx>=spellWords.length){
+    document.getElementById('gameArea').innerHTML=`
+      <div class="dialogue-box" style="text-align:center;padding:36px">
+        <div style="font-size:4rem">🏆</div>
+        <h2 style="font-family:'Fredoka One',cursive;font-size:1.75rem;margin:12px 0">Spelling Selesai!</h2>
+        <p style="color:var(--muted);margin-bottom:18px">Kamu berhasil mengeja semua kata! +25 poin!</p>
+        <button class="btn btn-primary" onclick="startGame('spell')">🔄 Main Lagi</button>
+      </div>`;
+    totalScore+=25;document.getElementById('totalScore').textContent=totalScore;showNotif('🎉 Spelling selesai! +25 poin!');return;
+  }
+  const w=spellWords[spellIdx];
+  const shuffled=w.word.split('').sort(()=>Math.random()-0.5);
+  spellAnswer=[];
+  document.getElementById('gameArea').innerHTML=`
+    <div class="section-title" style="margin-top:22px">🔤 Spelling Game — Susun Huruf!</div>
+    <div class="dialogue-box">
+      <div style="text-align:center;margin-bottom:18px">
+        <div style="font-size:3.8rem">${w.emoji}</div>
+        <p style="font-weight:800;color:var(--text);margin-top:6px">Artinya: ${w.hint}</p>
+        <p style="color:var(--muted);font-size:0.86rem">Susun huruf menjadi kata yang benar!</p>
+      </div>
+      <div style="display:flex;justify-content:center;gap:7px;margin-bottom:18px;flex-wrap:wrap;min-height:48px">
+        ${Array(w.word.length).fill('').map((_,i)=>`<div class="match-item" id="slot${i}" style="width:42px;height:42px;display:flex;align-items:center;justify-content:center;font-size:1.15rem;font-weight:900" onclick="removeFromSlot(${i})">_</div>`).join('')}
+      </div>
+      <div style="display:flex;justify-content:center;gap:9px;flex-wrap:wrap;margin-bottom:18px">
+        ${shuffled.map((l,i)=>`<button class="word-chip" id="sletter${i}" onclick="addLetter('${l}',${i})" style="width:42px;height:42px;font-size:1.15rem;font-weight:900;padding:0">${l}</button>`).join('')}
+      </div>
+      <div id="spellMsg" style="text-align:center;font-weight:800;min-height:22px;margin-bottom:10px"></div>
+      <div style="text-align:center;display:flex;gap:10px;justify-content:center">
+        <button class="btn btn-primary" onclick="checkSpell('${w.word}')">✅ Periksa!</button>
+        <button class="btn btn-light" onclick="renderSpelling()">🔄 Acak Ulang</button>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:8px;color:var(--muted);font-size:0.83rem">Kata ${spellIdx+1} dari ${spellWords.length}</div>
+  `;
+}
+function addLetter(l,i){
+  const btn=document.getElementById(`sletter${i}`);
+  if(btn.classList.contains('used'))return;
+  const slots=document.querySelectorAll('[id^="slot"]');
+  for(let s=0;s<slots.length;s++){
+    if(slots[s].textContent==='_'){
+      slots[s].textContent=l;slots[s].dataset.letterIdx=i;
+      btn.classList.add('used');spellAnswer[s]={l,i};break;
+    }
+  }
+}
+function removeFromSlot(s){
+  const slot=document.getElementById(`slot${s}`);
+  if(slot.textContent==='_')return;
+  const li=slot.dataset.letterIdx;
+  if(li!==undefined)document.getElementById(`sletter${li}`).classList.remove('used');
+  slot.textContent='_';delete slot.dataset.letterIdx;spellAnswer[s]=null;
+}
+function checkSpell(word){
+  const slots=document.querySelectorAll('[id^="slot"]');
+  let ans='';slots.forEach(s=>ans+=s.textContent==='_'?'?':s.textContent);
+  const msg=document.getElementById('spellMsg');
+  if(ans===word){
+    msg.innerHTML='✅ Benar! Hebat! 🎉';msg.style.color='var(--green)';
+    totalScore+=10;document.getElementById('totalScore').textContent=totalScore;showNotif('✅ Ejaan benar! +10 poin');
+    setTimeout(()=>{spellIdx++;spellAnswer=[];renderSpelling();},1400);
+  } else {msg.innerHTML='❌ Kurang tepat, coba lagi!';msg.style.color='var(--red)';}
+}
+
+// Memory Card
+const memoryPairs2=[{a:'🐱',b:'Cat'},{a:'🍎',b:'Apple'},{a:'☀️',b:'Sun'},{a:'📚',b:'Book'},{a:'🏠',b:'House'},{a:'🎒',b:'Bag'}];
+let memCards=[],memFlipped=[],memMatched=0,memLock=false;
+function startMemory(){
+  memCards=[...memoryPairs2.map(p=>({...p,type:'emoji'})),...memoryPairs2.map(p=>({...p,type:'word'}))].sort(()=>Math.random()-0.5);
+  memFlipped=[];memMatched=0;memLock=false;
+  document.getElementById('gameArea').innerHTML=`
+    <div class="section-title" style="margin-top:22px">🃏 Memory Card — Temukan Pasangan!</div>
+    <div class="dialogue-box">
+      <p style="color:var(--muted);margin-bottom:14px;font-size:0.88rem">Klik kartu untuk membukanya. Temukan pasangan emoji dan kata Inggrisnya!</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:9px" id="memGrid"></div>
+      <div id="memMsg" style="text-align:center;font-weight:800;margin-top:12px;color:var(--b600);min-height:22px"></div>
+    </div>`;
+  const grid=document.getElementById('memGrid');
+  memCards.forEach((c,i)=>{
+    const div=document.createElement('div');
+    div.className='match-item';
+    div.style=`height:58px;display:flex;align-items:center;justify-content:center;font-size:${c.type==='emoji'?'1.7rem':'0.88rem'};cursor:pointer;background:var(--b50);`;
+    div.dataset.idx=i;div.innerHTML='?';
+    div.onclick=()=>flipCard2(i,div,c);
+    grid.appendChild(div);
+  });
+}
+function flipCard2(i,el,c){
+  if(memLock||memFlipped.length>=2||memFlipped.find(f=>f.i===i))return;
+  el.innerHTML=c.type==='emoji'?c.a:c.b;
+  el.style.background=c.type==='emoji'?'var(--b100)':'var(--b50)';
+  memFlipped.push({i,el,c});
+  if(memFlipped.length===2){
+    memLock=true;const[f1,f2]=memFlipped;
+    if(f1.c.a===f2.c.a){
+      f1.el.classList.add('matched');f2.el.classList.add('matched');
+      memMatched++;memFlipped=[];memLock=false;
+      totalScore+=5;document.getElementById('totalScore').textContent=totalScore;showNotif('✅ Pasangan ditemukan! +5 poin');
+      if(memMatched===memoryPairs2.length){
+        document.getElementById('memMsg').innerHTML='🏆 Selamat! Semua pasangan ditemukan! +20 poin 🎉';
+        totalScore+=20;document.getElementById('totalScore').textContent=totalScore;
+      }
+    } else {
+      setTimeout(()=>{f1.el.innerHTML='?';f1.el.style.background='var(--b50)';f2.el.innerHTML='?';f2.el.style.background='var(--b50)';memFlipped=[];memLock=false;},850);
+    }
+  }
+}
+
+// ===================== HELPERS =====================
+function selectGrade(g){
+  currentGrade=g;
+  document.getElementById('gradeBtn3').className='grade-btn'+(g===3?' active':'');
+  document.getElementById('gradeBtn4').className='grade-btn'+(g===4?' active':'');
+  renderTopics();
+}
+function showPage(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+page).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t=>t.classList.toggle('active',t.dataset.page===page));
+  if(page==='progress')renderProgress();
+  if(page==='home'){renderTopics();renderAchievements();}
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function speakWord(word){
+  if('speechSynthesis' in window){
+    const u=new SpeechSynthesisUtterance(word);
+    u.lang='en-US';u.rate=0.85;u.pitch=1.1;speechSynthesis.cancel();speechSynthesis.speak(u);
+  }
+}
+function showNotif(msg){
+  const n=document.getElementById('notif');document.getElementById('notifText').textContent=msg;
+  n.classList.add('show');setTimeout(()=>n.classList.remove('show'),2800);
+}
+function initReveal(){
+  const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('visible');}),{threshold:0.1});
+  document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+}
+
+// ===================== INIT =====================
+renderTopics();
+renderAchievements();
+setTimeout(initReveal,80);
+showNotif('🦜 Selamat datang! Pilih topik untuk mulai belajar!');
+</script>
+</body>
+</html>
